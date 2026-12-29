@@ -3,14 +3,20 @@ pre-commit:
   fail_on_changes: always
   fail_on_changes_diff: true
   jobs:
-    - name: install dependencies
-      run: pnpm install
+    - name: install toolchain
+      run: rustup install
 
     - name: check types
-      run: pnpm tsc
-
-    - name: fix formatting
-      run: pnpm prettier --write .
+      run: cargo check
 
     - name: fix lint
-      run: pnpm eslint --fix
+      run: cargo clippy --fix --allow-dirty
+
+    - name: check lint
+      run: cargo clippy
+
+    - name: fix rust formatting
+      run: cargo fmt
+
+    - name: fix formatting
+      run: dprint fmt

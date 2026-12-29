@@ -2,14 +2,14 @@
 
 A minimalist template for starting a new [Discord](https://discord.com/) bot project.
 
-This template provides a basic Discord bot project containing a sample bot application that supports slash commands. The project is written in [TypeScript](https://www.typescriptlang.org/) and utilizes the [Sapphire](https://sapphirejs.dev/) framework to help create the bot application.
+This template provides a basic Discord bot project containing a sample bot application that supports slash commands. The project is written in [Rust](https://www.rust-lang.org/) and utilizes the [serenity](https://github.com/serenity-rs/serenity) library to help create the bot application.
 
 ## Key Features
 
-- Minimal Discord bot project written in TypeScript with [ESM](https://nodejs.org/api/esm.html) support.
-- Uses Sapphire as the framework for creating the Discord bot application.
-- Uses [pnpm](https://pnpm.io/) as the package manager.
-- Supports formatting with [Prettier](https://prettier.io/) and linting with [ESLint](https://eslint.org/).
+- Minimal Discord bot project written in Rust.
+- Uses serenity as the library for creating the Discord bot application.
+- Uses [Cargo](https://doc.rust-lang.org/cargo/) as the package manager.
+- Supports formatting with [rustfmt](https://github.com/rust-lang/rustfmt) and [dprint](https://dprint.dev/) and linting with [Clippy](https://doc.rust-lang.org/clippy/).
 - Fixes formatting and linting during pre-commit hooks using [Lefthook](https://lefthook.dev/).
 - Preconfigured workflows for [Dependabot](https://docs.github.com/en/code-security/dependabot) and [GitHub Actions](https://github.com/features/actions).
 
@@ -35,13 +35,19 @@ Update the content of this [`README.md`](./README.md) file with a description of
 
 ### Set Up the Tools
 
-This template uses [pnpm](https://pnpm.io/) as the package manager. If pnpm is not installed, follow [this guide](https://pnpm.io/installation) to install it. Then, install the project dependencies with:
+This template uses [rustup](https://rustup.rs/) to manage the Rust toolchain. If rustup is not installed, follow [this guide](https://www.rust-lang.org/tools/install) to install it. Then, install the toolchain with:
 
 ```sh
-pnpm install
+rustup install
 ```
 
-For more information on pnpm, including adding dependencies or running tools, refer to [this documentation](https://pnpm.io/pnpm-cli).
+The pre-commit hooks also need [Lefthook](https://lefthook.dev/) and [dprint](https://dprint.dev/). After installing both, register the hooks with:
+
+```sh
+lefthook install
+```
+
+For more information on Cargo, including adding dependencies or running tools, refer to [this documentation](https://doc.rust-lang.org/cargo/).
 
 ### Set Up the Bot Application
 
@@ -51,14 +57,14 @@ After obtaining the access token, export it as a `DISCORD_TOKEN` variable in you
 
 ### Develop the Bot Application
 
-Develop the bot application by modifying the files under the [`src`](./src) directory according to the project requirements. For more detailed guidance on developing the bot application, refer to the [Sapphire documentation](https://sapphirejs.dev/docs/General/Welcome) and the [TypeScript documentation](https://www.typescriptlang.org/docs/).
+Develop the bot application by modifying the files under the [`src`](./src) directory according to the project requirements. For more detailed guidance on developing the bot application, refer to the [serenity documentation](https://docs.rs/serenity) and the [Rust documentation](https://doc.rust-lang.org/).
 
 After you're done, run the bot application using the following command:
 
 ```sh
-pnpm start
+cargo run
 ```
 
 ### Deploy the Bot Application
 
-How the bot application is deployed is up to the project. Wherever it runs, it needs the project dependencies installed and the `DISCORD_TOKEN` variable set in its environment, and it starts with the `pnpm start` command.
+How the bot application is deployed is up to the project. The `cargo build --release` command builds it into a single executable under the `target/release` directory, which only needs the `DISCORD_TOKEN` variable set in its environment wherever it runs.
