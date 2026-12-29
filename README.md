@@ -2,13 +2,12 @@
 
 A minimalist template for starting a new [Discord](https://discord.com/) bot project.
 
-This template provides a basic Discord bot project containing a sample bot application that supports slash commands. The project is written in [TypeScript](https://www.typescriptlang.org/) and utilizes the [Sapphire](https://sapphirejs.dev/) framework to help create the bot application. To simplify deployment, this template includes support for building a [Docker](https://www.docker.com/) image of the bot project.
+This template provides a basic Discord bot project containing a sample bot application that supports slash commands. The project is written in [TypeScript](https://www.typescriptlang.org/) and utilizes the [Sapphire](https://sapphirejs.dev/) framework to help create the bot application.
 
 ## Key Features
 
 - Minimal Discord bot project written in TypeScript with [ESM](https://nodejs.org/api/esm.html) support.
 - Uses Sapphire as the framework for creating the Discord bot application.
-- Supports building the Discord bot application as a Docker image.
 - Uses [pnpm](https://pnpm.io/) as the package manager.
 - Supports formatting with [Prettier](https://prettier.io/) and linting with [ESLint](https://eslint.org/).
 - Fixes formatting and linting during pre-commit hooks using [Lefthook](https://lefthook.dev/).
@@ -62,18 +61,4 @@ pnpm start
 
 ### Deploy the Bot Application
 
-The bot application can simply be deployed by running the `pnpm start` command on a specific machine. Alternatively, the bot application can also be deployed as a [Docker](https://www.docker.com/) container, allowing it to run as a service while keeping the application contained in an isolated environment.
-
-To do this, first, build the bot application into a Docker image using the following command:
-
-```sh
-docker build -t discord-bot .
-```
-
-Then run the Docker image as a service using the following command:
-
-```sh
-docker run -dt -e DISCORD_TOKEN=$DISCORD_TOKEN discord-bot
-```
-
-Refer to [this documentation](https://docs.docker.com/guides/) for more information on using Docker for managing containerized applications.
+How the bot application is deployed is up to the project. Wherever it runs, it needs the project dependencies installed and the `DISCORD_TOKEN` variable set in its environment, and it starts with the `pnpm start` command.

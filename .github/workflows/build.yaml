@@ -26,6 +26,3 @@ jobs:
 
       - name: Check Lint
         run: pnpm eslint
-
-      - name: Build Image
-        run: docker build .
