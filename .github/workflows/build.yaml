@@ -12,17 +12,21 @@ jobs:
       - name: Checkout Project
         uses: actions/checkout@v7.0.1
 
-      - name: Setup pnpm
-        uses: threeal/setup-pnpm-action@v2.0.0
-
-      - name: Install Dependencies
-        run: pnpm install
+      - name: Install Toolchain
+        run: rustup install
 
       - name: Check Types
-        run: pnpm tsc
+        run: cargo check
+
+      - name: Install dprint
+        uses: taiki-e/install-action@v2
+        with:
+          tool: dprint
 
       - name: Check Formatting
-        run: pnpm prettier --check .
+        run: |
+          cargo fmt --check
+          dprint check
 
       - name: Check Lint
-        run: pnpm eslint
+        run: cargo clippy

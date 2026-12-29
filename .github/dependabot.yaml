@@ -1,12 +1,16 @@
 version: 2
 updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: daily
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: daily
 
-  - package-ecosystem: npm
+  - package-ecosystem: rust-toolchain
     directory: /
     schedule:
       interval: daily
-    versioning-strategy: increase
