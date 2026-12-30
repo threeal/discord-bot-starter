@@ -195,6 +195,7 @@ dependencies = [
 name = "echo-bot"
 version = "0.0.0"
 dependencies = [
+ "serde_json",
  "serenity",
  "tokio",
  "tracing",

@@ -18,10 +18,10 @@ jobs:
       - name: Check Types
         run: cargo check
 
-      - name: Install dprint
+      - name: Install dprint and cargo-tarpaulin
         uses: taiki-e/install-action@v2
         with:
-          tool: dprint
+          tool: dprint,cargo-tarpaulin
 
       - name: Check Formatting
         run: |
@@ -30,3 +30,6 @@ jobs:
 
       - name: Check Lint
         run: cargo clippy
+
+      - name: Test
+        run: cargo tarpaulin
