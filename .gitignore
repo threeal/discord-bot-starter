@@ -1,4 +1,6 @@
 .*
-!.git*
+!.github/
+!.gitattributes
+!.gitignore
 
 target/
