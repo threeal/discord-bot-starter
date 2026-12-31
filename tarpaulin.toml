@@ -1,0 +1,4 @@
+[coverage]
+engine = "Llvm"
+exclude-files = ["src/handler.rs", "src/main.rs"]
+fail-under = 100
