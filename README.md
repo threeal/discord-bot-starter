@@ -1,70 +1,73 @@
 # Discord Bot Starter
 
-A minimalist template for starting a new [Discord](https://discord.com/) bot project.
+A minimal template for building a [Discord](https://discord.com/) bot with slash commands in [Rust](https://www.rust-lang.org/) using [serenity](https://github.com/serenity-rs/serenity), set up so that formatting, linting, tests, and releases take care of themselves.
 
-This template provides a basic Discord bot project containing a sample bot application that supports slash commands. The project is written in [Rust](https://www.rust-lang.org/) and utilizes the [serenity](https://github.com/serenity-rs/serenity) library to help create the bot application.
+## What You Get
 
-## Key Features
+- **On every commit** — a pre-commit hook type-checks the code, fixes what [Clippy](https://doc.rust-lang.org/clippy/), rustfmt, and [dprint](https://dprint.dev/) can fix in place, and stops the commit when something is left for you to fix.
+- **On every pull request and push to `main`** — the Check workflow runs the same hook across all files, and runs the tests with 100% coverage required.
+- **On every tag you push** — the Release workflow checks that the tag matches the version in `Cargo.toml`, creates a draft GitHub release, then builds a statically linked binary for x86_64 Linux and attaches it to the draft.
+- **Every day** — [Dependabot](https://docs.github.com/en/code-security/dependabot) opens pull requests to update Cargo dependencies, GitHub Actions, and the Rust toolchain.
 
-- Minimal Discord bot project written in Rust.
-- Uses serenity as the library for creating the Discord bot application.
-- Uses [Cargo](https://doc.rust-lang.org/cargo/) as the package manager.
-- Supports formatting with [rustfmt](https://github.com/rust-lang/rustfmt) and [dprint](https://dprint.dev/) and linting with [Clippy](https://doc.rust-lang.org/clippy/).
-- Fixes formatting and linting during pre-commit hooks using [Lefthook](https://lefthook.dev/).
-- Preconfigured workflows for [Dependabot](https://docs.github.com/en/code-security/dependabot) and [GitHub Actions](https://github.com/features/actions).
+## Starting a Project
 
-## Usage
+1. Create a new repository from this template on GitHub using [this link](https://github.com/new?template_name=discord-bot-starter&template_owner=threeal), then clone it.
 
-This guide explains how to use this template to start a new Discord bot project, from creation to deployment.
+2. Install [rustup](https://rustup.rs/), [Lefthook](https://lefthook.dev/), [dprint](https://dprint.dev/), and [cargo-tarpaulin](https://github.com/xd009642/tarpaulin), then install the toolchain pinned in `rust-toolchain.toml` and register the pre-commit hook:
 
-### Create a New Project
+   ```sh
+   rustup install
+   lefthook install
+   ```
 
-Follow [this link](https://github.com/new?template_name=discord-bot-starter&template_owner=threeal) to create a new project based on this template. For more information about creating a repository from a template on GitHub, refer to [this documentation](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+3. Create an application in the [Discord Developer Portal](https://discord.com/developers/applications), copy its bot token, and add the bot to a server you can test it in. Discord's [getting started guide](https://discord.com/developers/docs/quick-start/getting-started) walks through each step.
 
-Alternatively, you can clone this repository locally to begin using this template.
+4. Make the template yours:
 
-### Choose a License
+   - **`Cargo.toml`** — Rename the package, and set the version your project starts from.
+   - **`src/commands/`** — Replace the placeholder `/echo` command and its tests with your own commands, listing each one in `mod.rs`.
+   - **`README.md`** — Replace with a description of your project.
+   - **`LICENSE`** — Replace with your preferred license, or keep the [Unlicense](https://unlicense.org/).
 
-By default, this template is [unlicensed](https://unlicense.org/). Before modifying this template, replace the [`LICENSE`](./LICENSE) file with the license to be used by the new project. For more information about licensing a repository, refer to [this documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository).
+   If your bot runs on a platform other than x86_64 Linux, change `TARGET` in `.github/workflows/release.yaml` to its target, along with the runner and the `musl-tools` step if the target needs different ones.
 
-Alternatively, you can remove the `LICENSE` file or leave it as-is to keep the new project unlicensed.
+5. Commit and push. The hook and the Check workflow both run for the first time, and should pass before you start writing your own code.
 
-### Update the Readme File
+## Developing
 
-Update the content of this [`README.md`](./README.md) file with a description of the new project. For more information on adding READMEs to a project, refer to [this documentation](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes).
-
-### Set Up the Tools
-
-This template uses [rustup](https://rustup.rs/) to manage the Rust toolchain. If rustup is not installed, follow [this guide](https://www.rust-lang.org/tools/install) to install it. Then, install the toolchain with:
-
-```sh
-rustup install
-```
-
-The pre-commit hooks also need [Lefthook](https://lefthook.dev/) and [dprint](https://dprint.dev/). After installing both, register the hooks with:
+Run the bot with its token in the `DISCORD_TOKEN` environment variable:
 
 ```sh
-lefthook install
-```
-
-For more information on Cargo, including adding dependencies or running tools, refer to [this documentation](https://doc.rust-lang.org/cargo/).
-
-### Set Up the Bot Application
-
-Before developing the bot application, ensure that you have set up a bot application and obtained a token to be used to access the bot. If not, refer to [this documentation](https://discord.com/developers/docs/quick-start/getting-started) for setting up a new bot application and getting the access token.
-
-After obtaining the access token, export it as a `DISCORD_TOKEN` variable in your shell environment.
-
-### Develop the Bot Application
-
-Develop the bot application by modifying the files under the [`src`](./src) directory according to the project requirements. For more detailed guidance on developing the bot application, refer to the [serenity documentation](https://docs.rs/serenity) and the [Rust documentation](https://doc.rust-lang.org/).
-
-After you're done, run the bot application using the following command:
-
-```sh
+export DISCORD_TOKEN=<your-bot-token>
 cargo run
 ```
 
-### Deploy the Bot Application
+Each time the bot starts, it replaces all of the application's global commands with the ones in the code. Use a separate application for development, so that running the bot locally doesn't change the commands of the deployed one.
 
-How the bot application is deployed is up to the project. The `cargo build --release` command builds it into a single executable under the `target/release` directory, which only needs the `DISCORD_TOKEN` variable set in its environment wherever it runs.
+The bot only asks Discord for the `GUILDS` intent, which is enough for slash commands. Discord doesn't send events outside the requested [intents](https://discord.com/developers/docs/events/gateway#gateway-intents), and nothing reports them as missing, so to handle others, such as messages, add their intents in `src/main.rs`. Privileged intents also have to be enabled in the Developer Portal.
+
+Run the tests with coverage:
+
+```sh
+cargo tarpaulin
+```
+
+Every file needs 100% coverage, except those you choose to exclude under `exclude-files` in `tarpaulin.toml`.
+
+When the pre-commit hook fixes files, it stops the commit so you can review the fixes. Re-stage the changed files and commit again.
+
+## Deploying
+
+The binary contains the whole bot, so deploying it means copying it to the server and running it with `DISCORD_TOKEN` set:
+
+```sh
+DISCORD_TOKEN=<your-bot-token> ./echo-bot
+```
+
+The bot connects out to Discord, so the server doesn't need a domain or an open port.
+
+## Releasing
+
+1. Update the version in `Cargo.toml` and merge it to `main`.
+2. Push a tag for that version, such as `v1.2.3` or `1.2.3`. The Release workflow creates a draft release with notes generated by GitHub, and attaches the binary once it's built.
+3. Review the draft, edit the notes if needed, and publish it.
